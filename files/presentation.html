@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מצגת לאקוטוק ולבחינה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f6f8f4; --card: #fff; --ink: #22302a; --muted: #5e6e64; --line: #dce4dc; --accent: #1f4d36; --soft: #eef4ec;
+  --ok: #dcefd7; --okInk: #24613f; --bad: #fbe3da; --badInk: #a2482a; --butter: #fbf0c9; --slot: #fff1a8;
+  --c-template: #2f7a52; --c-slides: #1f7a8c; --c-rubric: #b7791f; --c-ai: #6b4fa0; --c-design: #c0506a; --c-exam: #2b6cb0; }
+@media (prefers-color-scheme: dark) { :root { --bg: #131815; --card: #1c2420; --ink: #e6ece7; --muted: #a3b0a7; --line: #34403a;
+  --accent: #8fd1a6; --soft: #22302a; --ok: #1f3a2a; --okInk: #9be0b4; --bad: #43281f; --badInk: #f3b39b; --butter: #3a3420; --slot: #4a4320;
+  --c-template: #7fd0a2; --c-slides: #6cc6d6; --c-rubric: #e7b45a; --c-ai: #b9a2ea; --c-design: #ee93a8; --c-exam: #86b7ee; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 Rubik, Arial, sans-serif; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+header.top { background: #1f4d36; color: #fff; padding: 18px 0 22px; }
+header.top a { color: #d6ebcf; }
+header.top h1 { font-size: 28px; margin: 4px 0 6px; }
+header.top .lead { margin: 0; color: #e6f2e1; max-width: 640px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+header.top .btn { display: inline-block; background: #fff; color: #1f4d36; text-decoration: none; border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+header.top .btn.secondary { background: transparent; color: #fff; border: 1px solid #d6ebcf; }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 6px; padding-bottom: 6px; white-space: nowrap; }
+nav.toc a { text-decoration: none; color: var(--ink); padding: 4px 12px; border-radius: 999px; font-size: 15px; }
+nav.toc a:hover { background: var(--soft); }
+nav.toc a::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-inline-end: 6px; }
+a { color: var(--accent); }
+.small { font-size: 14px; } .muted { color: var(--muted); }
+h3 { font-size: 18px; margin: 18px 0 8px; }
+/* מפת הדף */
+.map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+.map a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--c);
+  border-radius: 14px; padding: 10px 14px; }
+.map a:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.map .ic { font-size: 26px; line-height: 1; }
+.map b { display: block; color: var(--c); font-size: 17px; margin-top: 4px; }
+.map span { font-size: 14px; color: var(--muted); }
+/* סעיף */
+section.sec { scroll-margin-top: 56px; background: var(--card); border: 1px solid var(--line); border-inline-start: 6px solid var(--c);
+  border-radius: 16px; padding: 14px 20px 18px; margin: 22px 0; }
+.sec-h { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.sec-h .ic { font-size: 26px; width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 14%, transparent); }
+.sec-h h2 { margin: 0; font-size: 23px; color: var(--c); }
+.sec-h p { margin: 0; font-size: 15px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.card h4 { margin: 0 0 4px; font-size: 17px; }
+.card p { margin: 0; }
+.num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: var(--card); font-weight: 700; font-size: 14px; margin-inline-end: 6px; }
+.when { background: var(--butter); border-radius: 12px; padding: 8px 14px; margin: 12px 0 0; }
+mark.slot { background: var(--slot); color: inherit; border-radius: 4px; padding: 0 2px; }
+/* שקף אחרי שקף */
+.parts { display: flex; border-radius: 10px; overflow: hidden; margin: 8px 0 4px; font-size: 14px; font-weight: 600; color: #fff; }
+.parts > div { padding: 6px 10px; text-align: center; }
+.parts .p-open { background: #2f7a52; } .parts .p-body { background: #1f7a8c; } .parts .p-end { background: #6b4fa0; }
+.part-h { margin: 18px 0 8px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.part-h .dot { width: 12px; height: 12px; border-radius: 50%; }
+.part-h .t { font-weight: 400; color: var(--muted); font-size: 15px; }
+.sl { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; border-top: 4px solid var(--pc); }
+.sl h4 { margin: 0; font-size: 17px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.chip { font-size: 13px; font-weight: 600; background: var(--soft); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
+.sl .lbl { font-size: 13px; font-weight: 600; color: var(--muted); margin: 8px 0 0; }
+.sl .fill { margin: 0; }
+.sl .show { margin: 0; }
+.sl .tip { margin: 8px 0 0; font-size: 15px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.sl details { font-size: 15px; margin-top: 4px; } .sl summary { cursor: pointer; color: var(--muted); }
+.sl ul { margin: 4px 0; padding-inline-start: 20px; }
+.tag { font-size: 12px; background: var(--soft); border-radius: 999px; padding: 0 8px; font-weight: 400; }
+/* המחוון */
+.rub { display: grid; gap: 10px; }
+.rub-row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; }
+.rub-row .name { font-weight: 700; }
+.rub-row .name small { display: block; font-weight: 400; color: var(--muted); }
+.bar { display: flex; gap: 3px; }
+.bar > div { background: color-mix(in srgb, var(--c) 22%, var(--card)); border-radius: 8px; padding: 6px 8px; font-size: 14px; line-height: 1.35; min-width: 0; }
+.bar > div.hot { background: var(--c); color: var(--card); font-weight: 600; }
+.bar b { display: block; font-size: 15px; }
+.check label { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; }
+.check input { margin-top: 6px; width: 18px; height: 18px; flex: none; accent-color: var(--c); }
+.check .pts { font-size: 13px; color: var(--muted); }
+/* בינה מלאכותית */
+.yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.yesno > div { border-radius: 12px; padding: 8px 14px; } .yesno .yes { background: var(--ok); } .yesno .no { background: var(--bad); }
+.yesno b { display: block; font-size: 17px; } .yesno ul { margin: 4px 0; padding-inline-start: 20px; } .yesno li { margin: 4px 0; }
+.why { border-inline-start: 4px solid var(--c); background: var(--bg); padding: 8px 14px; border-radius: 8px; margin: 12px 0; }
+.prompts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.prompt { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.prompt-h { display: flex; justify-content: space-between; align-items: center; background: color-mix(in srgb, var(--c) 14%, var(--card)); padding: 6px 12px; font-weight: 600; }
+.prompt pre { margin: 0; padding: 8px 12px; white-space: pre-wrap; font: 15px/1.6 Rubik, Arial, sans-serif; }
+.copy { font: inherit; font-size: 14px; color: var(--ink); background: var(--butter); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; cursor: pointer; }
+.copy.done { background: var(--ok); }
+/* עיצוב */
+.comp .ic { font-size: 24px; }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.logo { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; color: #22302a; font-size: 14px; }
+.logo img { display: block; height: 56px; max-width: 100%; object-fit: contain; margin: 0 auto 6px; }
+.logo .ph { height: 56px; display: grid; place-items: center; color: #8a978e; border: 1px dashed #c9d3ca; border-radius: 8px; margin-bottom: 6px; }
+.logo a { display: inline-block; margin-top: 4px; font-weight: 600; color: #1f4d36; }
+/* יום הבחינה */
+.day { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+.day .card { border-top: 4px solid var(--c); }
+.day .arrow { align-self: center; font-size: 22px; color: var(--muted); }
+.big { font-size: 22px; font-weight: 700; color: var(--c); }
+.sec ul.plain { padding-inline-start: 20px; } .sec ul.plain li { margin: 4px 0; }
+.v-cs { display: none; }
+body[data-subj="cs"] .v-cs { display: inline; } body[data-subj="cs"] .v-gen { display: none; }
+body[data-subj]:not([data-subj="cs"]) .only-cs { display: none; }
+body[data-subj] .only-tag, body[data-subj] .no-subj { display: none; }
+@media (max-width: 640px) { body { font-size: 16px; } .map { grid-template-columns: 1fr 1fr; } .grid.two, .yesno, .prompts { grid-template-columns: 1fr; }
+  .rub-row { grid-template-columns: 1fr; gap: 4px; } .bar { flex-wrap: wrap; } .day { grid-template-columns: 1fr; } .day .arrow { transform: rotate(-90deg); justify-self: center; }
+  section.sec { padding: 12px 14px 14px; } }
+@media print { nav.toc, .btns, .copy, .map { display: none; } section.sec { break-inside: avoid-page; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="small" style="margin:0"><a href="../index.html#ecotalk" data-keep-subject>חזרה למדריך</a></p>
+  <h1>מצגת לאקוטוק ולבחינה</h1>
+  <p class="lead">מכינים מצגת אחת. מציגים אותה באקוטוק (31.1.27), ואחר כך בבחינה מול הבוחנים: <b>7 עד 10 דקות ברצף</b>.</p>
+  <div class="btns">
+    
+    <a class="btn" href="../templates/presentation.pptx" download="תבנית מצגת - אקוטוק ובחינה.pptx">📥 הורדת התבנית (PowerPoint, קנבה, Slides)</a>
+  </div>
+</div></header>
+<nav class="toc" aria-label="ניווט בעמוד"><div class="wrap"><a href="#template" style="--c: var(--c-template)">התבנית</a><a href="#slides" style="--c: var(--c-slides)">שקף אחרי שקף</a><a href="#rubric" style="--c: var(--c-rubric)">המחוון</a><a href="#ai" style="--c: var(--c-ai)">בינה מלאכותית</a><a href="#design" style="--c: var(--c-design)">עיצוב ויצירתיות</a><a href="#exam" style="--c: var(--c-exam)">יום הבחינה</a></div></nav>
+<main class="wrap">
+  <div class="map"><a href="#template" style="--c: var(--c-template)"><span class="ic" aria-hidden="true">📥</span><b>התבנית</b><span>מורידים, ושלושה כללים</span></a><a href="#slides" style="--c: var(--c-slides)"><span class="ic" aria-hidden="true">🗂️</span><b>שקף אחרי שקף</b><span>מה כותבים ומה מראים בכל שקף</span></a><a href="#rubric" style="--c: var(--c-rubric)"><span class="ic" aria-hidden="true">🏅</span><b>המחוון</b><span>על מה מקבלים נקודות</span></a><a href="#ai" style="--c: var(--c-ai)"><span class="ic" aria-hidden="true">🤖</span><b>בינה מלאכותית</b><span>מה מותר, ופרומפטים מוכנים</span></a><a href="#design" style="--c: var(--c-design)"><span class="ic" aria-hidden="true">🎨</span><b>עיצוב ויצירתיות</b><span>מצגת יפה משלכם, ולוגו בית הספר</span></a><a href="#exam" style="--c: var(--c-exam)"><span class="ic" aria-hidden="true">🎓</span><b>יום הבחינה</b><span>מה קורה, ומה מותר להביא</span></a></div>
+  <section class="sec" id="template" style="--c: var(--c-template)"><div class="sec-h"><span class="ic" aria-hidden="true">📥</span><div><h2>התבנית</h2><p>מורידים עותק, וזוכרים שלושה כללים</p></div></div>
+  <div class="grid"><div class="card"><p><span class="num">1</span><strong>מעט מלל.</strong> עד 6 שורות קצרות בשקף, גופן 24 ומעלה. מה שאומרים לא צריך להיות כתוב.</p></div><div class="card"><p><span class="num">2</span><strong>התמונות מהניסוי והגרפים: שלכם.</strong> תמונה להמחשה של מושג: מהרשת, עם המקור מתחתיה, או מבינה מלאכותית, עם &quot;איור: בינה מלאכותית&quot;. את מה שעשיתם ומדדתם מראים רק מהתמונות ומהנתונים שלכם.</p></div><div class="card"><p><span class="num">3</span><strong>מתאמנים עם שעון.</strong> 7 עד 10 דקות ברצף. בבחינה אי אפשר לחרוג.</p></div></div>
+  <p class="when">📅 ביום ראשון, 24.1.27: חזרה עם שעון מול המנחה. באקוטוק (31.1.27) ובבחינה מציגים את אותה מצגת.</p>
+  <h3>פותחים את התבנית</h3>
+  <div class="grid"><div class="card"><h4>Google Slides</h4><p>מורידים את הקובץ, מעלים אותו לדרייב, ופותחים באמצעות Google Slides.</p></div><div class="card"><h4>PowerPoint</h4><p>מורידים את הקובץ ופותחים.</p></div><div class="card"><h4>קנבה</h4><p>בדף הבית של קנבה: &quot;יצירת עיצוב&quot; ואז &quot;ייבוא קובץ&quot;, ובוחרים את הקובץ שהורדתם. אחרי הייבוא בודקים שהעברית מיושרת לימין.</p></div></div>
+  <p class="small muted">בכל שקף בתבנית יש פתק צהוב עם ההנחיה העיקרית, ובהערות הדובר הסבר מלא. ממלאים את מה שבסוגריים <mark class="slot">[ ]</mark>, ומוחקים את הפתקים לפני ההצגה.</p></section>
+  <section class="sec" id="slides" style="--c: var(--c-slides)"><div class="sec-h"><span class="ic" aria-hidden="true">🗂️</span><div><h2>שקף אחרי שקף</h2><p>שלושה חלקים, וכל שקף בכרטיס</p></div></div>
+  <div class="parts" aria-hidden="true"><div class="p-open" style="flex:2">פתיחה ושאלה · עד 2 דקות</div><div class="p-body" style="flex:6">התוכן · עד 6 דקות</div><div class="p-end" style="flex:2">סיכום · עד 2 דקות</div></div>
+  <p class="small muted">ביחד כ-<span class="v-gen">8</span><span class="v-cs">9.5</span> דקות. יצא פחות מ-7? מרחיבים בתוצאות ובמסקנות. יש כמה ממצאים? משכפלים את שקף התוצאות (בערך 10 עד 12 שקפים בסך הכול). בכל שקף בתבנית יש פתק צהוב עם ההנחיה הזו, ובהערות הדובר ההסבר המלא.</p>
+  <p class="small no-subj">מדעי המחשב? לחלק מהשקפים יש נוסח משלכם: <a href="?subject=cs#slides">הנוסח של מדעי המחשב</a>.</p>
+  <div class="part-h"><span class="dot" style="background:#2f7a52"></span>פתיחה ושאלה <span class="t">· עד 2 דקות</span></div>
+  <div class="grid two"><div class="sl" style="--pc:#2f7a52">
+  <h4><span>[שם המחקר]</span><span class="chip">⏱ 10 שנ׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[שמות התלמידים]</mark><br>מנחה: <mark class="slot">[שם]</mark> · מומחה או ארגון שותף: <mark class="slot">[שם]</mark><br><mark class="slot">[מקצוע]</mark> · <mark class="slot">[בית הספר]</mark></p>
+  <p class="lbl">מה מראים</p><p class="show">🖼️ תמונה אחת מהניסוי שלכם</p>
+  <p class="tip">💡 שם ונושא במשפט אחד, וממשיכים הלאה.</p></div><div class="sl" style="--pc:#2f7a52">
+  <h4><span>למה זה חשוב</span><span class="chip">⏱ 45 שנ׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[הבעיה, במשפט אחד]</mark><br><mark class="slot">[מה המחקר יכול לתרום]</mark></p>
+  <p class="lbl">מה מראים</p><p class="show">🖼️ תמונה או אייקון</p>
+  <p class="tip">💡 פותחים בעובדה או בשאלה שמושכת את הקהל.</p><details><summary>עוד 1 טיפ</summary><ul><li>אם יש קשר אמיתי לאתגר סביבתי או אקלימי, זה המקום.</li></ul></details></div><div class="sl" style="--pc:#2f7a52">
+  <h4><span>רקע מדעי</span><span class="chip">⏱ 1 דק׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[מושג 1]</mark>: <mark class="slot">[הסבר במשפט אחד]</mark><br><mark class="slot">[מושג 2]</mark>: <mark class="slot">[הסבר במשפט אחד]</mark></p>
+  <p class="lbl">מה מראים</p><p class="show">🖼️ תרשים שמסביר את המושג</p>
+  <p class="tip">💡 רק המושגים שבלעדיהם לא מבינים את התוצאות. שניים או שלושה מספיקים.</p><details><summary>עוד 1 טיפ</summary><ul><li>בבחינה יש ניקוד על &quot;מושגי מפתח&quot;, ובשיחת ההגנה ישאלו עליהם.</li></ul></details></div><div class="sl" style="--pc:#2f7a52">
+  <h4><span>שאלת המחקר וההשערה</span><span class="chip">⏱ 30 שנ׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><span class="v-gen">כיצד משפיע <mark class="slot">[המשתנה הבלתי תלוי]</mark> על <mark class="slot">[המשתנה התלוי]</mark>?<br>השערה: <mark class="slot">[מה ציפיתם שיקרה, ולמה]</mark></span><span class="v-cs"><mark class="slot">[הבעיה שהתוכנה פותרת]</mark><br>שאלת המחקר: <mark class="slot">[...]</mark></span></p>
+  
+  <p class="tip">💡 אותו נוסח כמו בהצעת המחקר, ואחר כך בעבודה. קוראים את השאלה בקול, לאט.</p></div></div><div class="part-h"><span class="dot" style="background:#1f7a8c"></span>התוכן <span class="t">· עד 6 דקות</span></div>
+  <div class="grid two"><div class="sl" style="--pc:#1f7a8c">
+  <h4><span><span class="v-gen">מערך הניסוי</span><span class="v-cs">מבנה הפתרון</span></span><span class="chip">⏱ 1 דק׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><span class="v-gen"><mark class="slot">[טיפול 1]</mark> · <mark class="slot">[טיפול 2]</mark> · ביקורת<br><mark class="slot">[מספר]</mark> חזרות בכל טיפול</span><span class="v-cs"><mark class="slot">[הרכיבים העיקריים]</mark><br>מדדי ההצלחה: <mark class="slot">[...]</mark></span></p>
+  <p class="lbl">מה מראים</p><p class="show">🖼️ <span class="v-gen">תרשים של הקבוצות: כל טיפול בצבע</span><span class="v-cs">תרשים ארכיטקטורה או זרימה</span></p>
+  <div class="v-gen"><p class="tip">💡 תרשים גדול שמראה את כל הקבוצות, כולל הביקורת והחזרות.</p><details><summary>עוד 1 טיפ</summary><ul><li>אומרים מה נמדד ובאיזו תדירות.</li></ul></details></div><div class="v-cs"><p class="tip">💡 תרשים אחד שמראה איך החלקים מתחברים.</p><details><summary>עוד 1 טיפ</summary><ul><li>מדדי ההצלחה הם מה שתבדקו בתוצאות.</li></ul></details></div></div><div class="sl" style="--pc:#1f7a8c">
+  <h4><span><span class="v-gen">מהלך הניסוי</span><span class="v-cs">פיתוח ובדיקה</span></span><span class="chip">⏱ 1 דק׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><span class="v-gen"><mark class="slot">[מה נעשה, בשלושה צעדים]</mark><br><mark class="slot">[מה נמדד, ובאיזה כלי]</mark></span><span class="v-cs"><mark class="slot">[איך נבדקה התוכנה]</mark><br><mark class="slot">[על אילו נתונים]</mark></span></p>
+  <p class="lbl">מה מראים</p><p class="show">🖼️ <span class="v-gen">רצף של 3–4 תמונות מהניסוי</span><span class="v-cs">צילום מסך של התוכנה</span></p>
+  <p class="tip">💡 רצף תמונות שלכם עדיף על רשימה.</p><details><summary>עוד 1 טיפ</summary><ul><li>רק השיטה העיקרית. הפרטים נמצאים בעבודה הכתובה.</li></ul></details></div><div class="sl" style="--pc:#1f7a8c">
+  <h4><span>תוצאות</span><span class="chip">⏱ 2 דק׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[משפט אחד: מה רואים בגרף]</mark></p>
+  <p class="lbl">מה מראים</p><p class="show">🖼️ הגרף המרכזי, גדול</p>
+  <p class="tip">💡 גרף אחד בכל שקף: כותרת, צירים עם יחידות ומקרא. צריך לקרוא אותו מהשורה האחרונה.</p><details><summary>עוד 4 טיפים</summary><ul><li>מסבירים בקול מה רואים: &quot;בטיפול א' הגובה היה גבוה יותר...&quot;</li><li>יש מבחן סטטיסטי? אומרים במשפט אם ההבדל מובהק.</li><li>יש כמה ממצאים מרכזיים? משכפלים את השקף, עד שלושה.</li><li>התוצאות עוד לא מלאות (גם בי&quot;ב)? מציגים מה שיש עד עכשיו, ואומרים מה עוד נמדד. אין עדיין גרף? משאירים את המסגרת וכותבים מה יהיה בו.</li></ul></details></div><div class="sl only-cs" style="--pc:#1f7a8c">
+  <h4><span>הדגמה: התוכנה רצה <span class="tag only-tag">רק במדעי המחשב</span></span><span class="chip">⏱ 1:30 דק׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[מה תראו בהדגמה]</mark></p>
+  
+  <p class="tip">💡 במדעי המחשב התוכנה חייבת לרוץ בלי שגיאות בזמן ההצגה. זה תנאי חוסם בבחינה.</p><details><summary>עוד 2 טיפים</summary><ul><li>מתרגלים את ההדגמה על המחשב שממנו תציגו.</li><li>בשאר המקצועות מוחקים את השקף הזה.</li></ul></details></div></div><div class="part-h"><span class="dot" style="background:#6b4fa0"></span>סיכום <span class="t">· עד 2 דקות</span></div>
+  <div class="grid two"><div class="sl" style="--pc:#6b4fa0">
+  <h4><span>מסקנות ודיון</span><span class="chip">⏱ 1:30 דק׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[התשובה לשאלת המחקר]</mark><br><mark class="slot">[ההשערה התאשרה? למה?]</mark><br><mark class="slot">[המלצה ליישום, או מה הייתם בודקים בהמשך]</mark></p>
+  
+  <p class="tip">💡 &quot;טענות שמבוססות על הממצאים&quot; שוות 20 נקודות, הכי הרבה במחוון. כל מסקנה נשענת על גרף שהראיתם.</p><details><summary>עוד 2 טיפים</summary><ul><li>משווים למחקרים אחרים: מה דומה ומה שונה.</li><li>י&quot;א: מסקנות ראשוניות מספיקות.</li></ul></details></div><div class="sl" style="--pc:#6b4fa0">
+  <h4><span>תודה!</span><span class="chip">⏱ 10 שנ׳</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[למי מודים: מנחה, מומחה, ארגון]</mark></p>
+  
+  <p class="tip">💡 באקוטוק: &quot;יש שאלות?&quot;. רושמים את השאלות שנשאלו, כי בשיחת ההגנה ישאלו דומות.</p></div><div class="sl" style="--pc:#6b4fa0">
+  <h4><span>מקורות</span><span class="chip">לא מציגים</span></h4>
+  <p class="lbl">בשקף</p><p class="fill"><mark class="slot">[מקור 1, כמו ברשימה בעבודה (APA)]</mark><br><mark class="slot">[מקור 2]</mark></p>
+  
+  <p class="tip">💡 המקורות שבהם השתמשתם, ב-APA. אותם מקורות ייכנסו לעבודה. לא מציגים את השקף הזה בקול.</p></div></div></section>
+  <section class="sec" id="rubric" style="--c: var(--c-rubric)"><div class="sec-h"><span class="ic" aria-hidden="true">🏅</span><div><h2>המחוון</h2><p>100 נקודות. כך הבוחנים מסתכלים על ההצגה</p></div></div>
+  <div class="rub"><div class="rub-row"><div class="name">תוכן<small>40 נקודות</small></div>
+    <div class="bar" style="width:100%"><div class="" style="flex:10"><b>10</b>מושגי מפתח</div><div class="hot" style="flex:20"><b>20</b>טענות שמבוססות על הממצאים</div><div class="" style="flex:10"><b>10</b>קשר וקוהרנטיות: עונים על שאלת המחקר</div></div></div><div class="rub-row"><div class="name">מבנה וזמנים<small>20 נקודות</small></div>
+    <div class="bar" style="width:50%"><div class="" style="flex:10"><b>10</b>רצף הגיוני</div><div class="" style="flex:10"><b>10</b>עמידה בזמנים וחלוקה בין החלקים</div></div></div><div class="rub-row"><div class="name">המצגת (בלשון הפיקוח: עזר חזותי)<small>20 נקודות</small></div>
+    <div class="bar" style="width:50%"><div class="" style="flex:10"><b>10</b>ערך מוסף: מראה מה שקשה להסביר במילים</div><div class="" style="flex:10"><b>10</b>איכות טכנית: קריא, מידתי, מוקפד</div></div></div><div class="rub-row"><div class="name">שפה ותקשורת<small>10 נקודות</small></div>
+    <div class="bar" style="width:25%"><div class="" style="flex:5"><b>5</b>שפה בהירה ותקנית</div><div class="" style="flex:5"><b>5</b>קשר עין, קול וקצב</div></div></div><div class="rub-row"><div class="name">רושם כללי<small>10 נקודות</small></div>
+    <div class="bar" style="width:25%"><div class="" style="flex:10"><b>10</b>עצמאות, מקוריות בהצגה ומיומנות דיבור</div></div></div></div>
+  <p class="why"><b>הכי שווה:</b> טענות שמבוססות על הממצאים (20). כל מסקנה נשענת על גרף שהראיתם. ו<b>המצגת עצמה</b> שווה 20, כשהיא מראה מה שקשה להסביר במילים.</p>
+  <h3>בדיקה לפני החזרה עם המנחה</h3>
+  <div class="check"><label><input type="checkbox"><span>כל מושג מקצועי מוסבר במשפט אחד. <span class="pts">(מושגי מפתח · 10)</span></span></label><label><input type="checkbox"><span>כל מסקנה נשענת על גרף שהוצג. <span class="pts">(טענות מבוססות ממצאים · 20)</span></span></label><label><input type="checkbox"><span>המסקנות עונות על שאלת המחקר. <span class="pts">(קשר וקוהרנטיות · 10)</span></span></label><label><input type="checkbox"><span>הסדר: שאלה, שיטה, תוצאות, מסקנות. <span class="pts">(רצף · 10)</span></span></label><label><input type="checkbox"><span>הייתה חזרה עם שעון, ויצא בין 7 ל-10 דקות. <span class="pts">(זמנים · 10)</span></span></label><label><input type="checkbox"><span>כל שקף מראה משהו שקשה להסביר רק במילים. <span class="pts">(ערך מוסף · 10)</span></span></label><label><input type="checkbox"><span>גופן 24 ומעלה, והגרף קריא מהשורה האחרונה. <span class="pts">(איכות טכנית · 10)</span></span></label><label><input type="checkbox"><span>מדברים אל הקהל, לא קוראים מהשקף. <span class="pts">(קשר עין, קול וקצב · 5)</span></span></label><label><input type="checkbox"><span>משפטים שלמים וברורים, ומונחים מקצועיים נכונים. <span class="pts">(שפה · 5)</span></span></label><label><input type="checkbox"><span>אני יכול/ה להסביר כל שקף בלי להסתכל עליו. <span class="pts">(רושם כללי · 10)</span></span></label><label><input type="checkbox"><span>מציגים בזוג? סיכמנו מי מציג איזה חלק. <span class="pts">(רצף)</span></span></label></div>
+  <p class="small muted">מידעון תשפ"ז, נספח 5. הסימונים לא נשמרים.</p></section>
+  <section class="sec" id="ai" style="--c: var(--c-ai)"><div class="sec-h"><span class="ic" aria-hidden="true">🤖</span><div><h2>בינה מלאכותית</h2><p>עוזרת לתכנן ולנסח. התמונות מהניסוי והגרפים: שלכם</p></div></div>
+  <div class="yesno"><div class="yes"><b>✅ אפשר להיעזר</b><ul><li>לתכנן את השלד: מה יהיה בכל שקף, לפי השאלה, השיטה והתוצאות שלכם.</li><li>לנסח: לקצר משפט, למצוא כותרת שאומרת את המסר.</li><li>רעיונות לעיצוב ולפריסה של שקף.</li><li>תמונה או איור להמחשה של מושג או של רקע. כותבים מתחת: &quot;איור: בינה מלאכותית&quot;. תמונה מהרשת: כותבים מתחתיה את המקור.</li><li>משוב על שקף, ותרגול מול &quot;בוחן&quot;.</li></ul></div><div class="no"><b>⛔ לא</b><ul><li>מצגת שכולה נוצרה בבינה מלאכותית, ואתם רק מציגים.</li><li>תמונה של בינה מלאכותית במקום תמונה מהניסוי שלכם.</li><li>גרף שבינה מלאכותית ציירה. היא טועה בגרפים לעיתים קרובות: בצירים, ביחידות ואפילו במספרים. את הגרף מכינים מהנתונים שלכם.</li><li>משפט בשקף שאתם לא יודעים להסביר.</li></ul></div></div>
+  <p class="why">הבוחנים שואלים על כל שקף, ובשיחת ההגנה אין מצגת. מה שתכננתם וניסחתם בעצמכם, אתם גם יודעים להסביר. ועוד משהו: מי שעוד לא כתב את העבודה, יכול להשתמש בשלד המצגת כשלד לעבודה.</p>
+  <h3>פרומפטים מוכנים</h3>
+  <div class="prompts"><div class="prompt"><div class="prompt-h">תכנון שלד <button class="copy" type="button" data-copy="pr0">העתקה</button></div><pre id="pr0">אני מכין/ה מצגת של 7 עד 10 דקות על עבודת הגמר שלי ב[מקצוע].
+שאלת המחקר: [...]
+מה עשיתי (השיטה): [...]
+מה יצא (התוצאות, במילים): [...]
+הצע/י שלד של 10 עד 12 שקפים, לפי הסדר: פתיחה, שאלה, רקע, שיטה, תוצאות, מסקנות. לכל שקף: כותרת שאומרת את המסר, ומשפט אחד על מה מראים בו. אל תמציא/י נתונים או תוצאות: מה שעוד לא ידוע, כתוב/י [עוד לא ידוע]. כשחסר לך מידע, שאל/י אותי.</pre></div><div class="prompt"><div class="prompt-h">ניסוח לשקף <button class="copy" type="button" data-copy="pr1">העתקה</button></div><pre id="pr1">זה הטקסט בשקף שלי:
+[מדביקים]
+הצע/י שלוש כותרות קצרות שאומרות את המסר, וקצר/י את הטקסט לשלוש שורות לכל היותר. אל תוסיף/י מידע שלא כתבתי.</pre></div><div class="prompt"><div class="prompt-h">משוב על שקף <button class="copy" type="button" data-copy="pr2">העתקה</button></div><pre id="pr2">זה הטקסט בשקף שלי:
+[מדביקים]
+הקהל: משפחה וחברים, בלי רקע מדעי. מה אפשר למחוק, ומה לא יהיה ברור? אל תכתוב/י את השקף מחדש, רק תצביע/י על הבעיות.</pre></div><div class="prompt"><div class="prompt-h">בוחן לתרגול <button class="copy" type="button" data-copy="pr3">העתקה</button></div><pre id="pr3">את/ה בוחן/ת בעבודת גמר ב[מקצוע]. זה תקציר העבודה שלי:
+[מדביקים את התקציר, או את השלד של המצגת]
+שאל/י אותי שאלה אחת בכל פעם, כמו בשיחת הגנה: על השיטה, על התוצאות, על המגבלות ועל המושגים. אחרי כל תשובה שלי תן/י משוב קצר, ואז שאלה הבאה.</pre></div></div></section>
+  <section class="sec" id="design" style="--c: var(--c-design)"><div class="sec-h"><span class="ic" aria-hidden="true">🎨</span><div><h2>עיצוב ויצירתיות</h2><p>מה עושה מצגת טובה, ואיך הופכים אותה לשלכם</p></div></div>
+  <p><b>התבנית היא נקודת התחלה.</b> מותר לשנות צבעים, רקע, פריסה וסדר, ולהוסיף שקפים. ככה בונים מצגת טובה:</p>
+  <div class="grid comp"><div class="card"><h4><span class="ic" aria-hidden="true">📖</span> סיפור</h4><p>פותחים בשאלה שמושכת, מראים מה עשיתם ומה גיליתם, וסוגרים בתשובה.</p></div><div class="card"><h4><span class="ic" aria-hidden="true">1️⃣</span> רעיון אחד בכל שקף</h4><p>הכותרת אומרת את המסר (&quot;הקומפוסט הכפיל את הגובה&quot;), לא רק את הנושא (&quot;תוצאות&quot;).</p></div><div class="card"><h4><span class="ic" aria-hidden="true">🖼️</span> תמונה במקום פסקה</h4><p>תמונה מהניסוי, תרשים או אייקון. מה שאפשר להראות, לא כותבים.</p></div><div class="card"><h4><span class="ic" aria-hidden="true">🎨</span> עיצוב אחיד</h4><p>שניים או שלושה צבעים, גופן אחד, והכותרת באותו מקום בכל שקף.</p></div><div class="card"><h4><span class="ic" aria-hidden="true">🔍</span> קריא מהשורה האחרונה</h4><p>גופן 24 ומעלה, ניגודיות חזקה וגרף גדול.</p></div><div class="card"><h4><span class="ic" aria-hidden="true">✨</span> משהו משלכם</h4><p>תמונה גדולה בפתיחה, מספר אחד גדול שמספר את הסיפור, &quot;לפני ואחרי&quot;, ציר זמן של הניסוי. במחוון יש ניקוד על מקוריות.</p></div></div>
+  <h3>איך משנים את העיצוב</h3>
+  <div class="grid"><div class="card"><h4>Google Slides</h4><p>בתפריט &quot;שקף&quot; בוחרים &quot;שינוי עיצוב&quot; (Change theme), או משנים צבע רקע בלחיצה ימנית על השקף.</p></div><div class="card"><h4>PowerPoint</h4><p>בלשונית &quot;עיצוב&quot; (Design) בוחרים ערכת נושא, או &quot;וריאנטים&quot; לצבעים אחרים.</p></div><div class="card"><h4>קנבה</h4><p>אחרי הייבוא: &quot;עיצוב&quot; ואז &quot;סגנונות&quot; (Styles), ובוחרים ערכת צבעים.</p></div></div>
+  <h3>הלוגו של בית הספר שלכם</h3>
+  <p class="small">בשקף הפתיחה ובשקף התודה יש מקום ללוגו. מורידים אותו מכאן, ובכלי שלכם: "הוספה" ואז "תמונה". הלוגואים של החממה ושל החווה כבר בתבנית.</p>
+  <div class="logos"><div class="logo"><div class="ph">בקרוב</div>מבואות עירון</div><div class="logo"><div class="ph">בקרוב</div>אולפנת כפר פינס</div><div class="logo"><div class="ph">בקרוב</div>אתגרי העתיד, חריש</div><div class="logo"><div class="ph">בקרוב</div>שבילים, פרדס חנה</div><div class="logo"><div class="ph">בקרוב</div>גוונים</div><div class="logo"><div class="ph">בקרוב</div>סינדיאנה</div></div>
+  <p class="small muted">לא מצאתם את בית הספר שלכם? בקשו מהמנחה.</p></section>
+  <section class="sec" id="exam" style="--c: var(--c-exam)"><div class="sec-h"><span class="ic" aria-hidden="true">🎓</span><div><h2>יום הבחינה</h2><p>פרזנטציה, ואחריה שיחת הגנה</p></div></div>
+  <div class="day">
+    <div class="card"><h4>🎤 פרזנטציה</h4><p class="big">7 עד 10 דקות</p><p>ברצף, מול שני בוחנים. אי אפשר לחרוג. <b>20%</b> מהציון.</p></div>
+    <div class="arrow" aria-hidden="true">⬅</div>
+    <div class="card"><h4>💬 שיחת הגנה</h4><p class="big">כחצי שעה</p><p>מאוחר יותר באותו יום. מותר להחזיק את העבודה הכתובה, <b>אבל לא את המצגת</b>. עוד <b>20%</b>.</p></div>
+  </div>
+  <ul class="plain"><li>שני בוחנים, בלי קהל ובלי מלווים.</li><li>המצגת (בלשון הפיקוח: &quot;עזר חזותי&quot;) היא חובה ונכנסת לציון. מכינים אותה בעצמכם, ומעלים אותה לבית הספר הווירטואלי. המנחה יגיד מתי.</li><li>יום אחד לפי הזימון. אין מועד ב׳.</li></ul>
+  <p class="only-cs"><b>מדעי המחשב:</b> התוכנה חייבת לרוץ בלי שגיאות בזמן ההצגה. זה תנאי חוסם.</p></section>
+</main>
+<script>
+(() => {
+  const s = new URLSearchParams(location.search).get('subject');
+  if (s) document.body.dataset.subj = s;
+  document.querySelectorAll('a[data-keep-subject]').forEach(a => { if (s) { const [u, h] = a.getAttribute('href').split('#'); a.href = u + '?subject=' + encodeURIComponent(s) + (h ? '#' + h : ''); } });
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy'); if (!b) return;
+    const text = document.getElementById(b.dataset.copy)?.innerText ?? '';
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+    const old = b.textContent; b.textContent = 'הועתק ✓'; b.classList.add('done');
+    setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 1500);
+  });
+})();
+</script>
+</body>
+</html>
