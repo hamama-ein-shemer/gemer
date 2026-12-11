@@ -5,31 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>פרק התוצאות · חידון, טבלה וגרף</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Suez+One&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #faf7f0; --card: #ffffff; --ink: #2e3a33; --muted: #5f6e64; --line: #d5ddd6; --accent: #2f6b4f; --soft: #eef4ec;
-  --ok: #d9eed5; --okInk: #24613f; --bad: #fbe1d6; --badInk: #a2482a; --tag: #fce8d9; --butter: #fbf0c9; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #151a17; --card: #1d2420; --ink: #e6ece7; --muted: #a3b0a7; --line: #39443d; --accent: #8fd1a6; --soft: #233029;
-    --ok: #1f3a2a; --okInk: #9be0b4; --bad: #43281f; --badInk: #f3b39b; --tag: #45321f; --butter: #3a3420; }
-}
-:root[data-theme="dark"] { --bg: #151a17; --card: #1d2420; --ink: #e6ece7; --muted: #a3b0a7; --line: #39443d; --accent: #8fd1a6; --soft: #233029;
-  --ok: #1f3a2a; --okInk: #9be0b4; --bad: #43281f; --badInk: #f3b39b; --tag: #45321f; --butter: #3a3420; }
+/* gemer-theme: השפה העיצובית מ-_build/theme.mjs. check-theme.mjs מחפש את השורה הזו */
+:root { 
+  --bg: #f9f8f2; --surface: #fffdfa; --surface-2: #f2f3e9; --line: #e2e1d3;
+  --ink: #163c2d; --muted: #566a5e; --heading: #163e2c;
+  --accent: #3f6f17; --accent-ink: #ffffff; --accent-soft: #e6efd6;
+  --brand: #6ca02a; --forest: #163e2c; --earth: #1c130d;
+  --sun: #f3d97c; --sun-ink: #243a25; --sun-hover: #ecc95a; --sun-soft: #faf0c8; --sun-edge: #a3841a;
+  --mark: #fff1a8; --ok: #e1f0d3; --ok-ink: #2f5d12; --bad: #fbe4da; --bad-ink: #9a3b1f;
+  --shadow: 0 9px 28px rgba(27,75,57,.125); --shadow-sm: 0 2px 10px rgba(27,75,57,.08);
+  --card: var(--surface); --soft: var(--surface-2);
+  --radius: 20px; --radius-sm: 14px; --radius-xs: 8px; --pill: 999px;
+  --font: Heebo, Arial, sans-serif; --font-display: 'Suez One', Heebo, serif;
+  color-scheme: light; }
+/* מצב כהה כבוי (דצמבר 2026): לא נראה טוב. הדפים תמיד בהירים, גם כשהמחשב מוגדר כהה.
+   הצבעים הכהים נשארים כאן, ונכנסים לפעולה רק עם data-theme="dark" (שאף דף לא מגדיר). */
+:root[data-theme="dark"] { 
+  --bg: #101a14; --surface: #18251d; --surface-2: #1f2e25; --line: #2e3e33;
+  --ink: #edf0e4; --muted: #a8b6a8; --heading: #f4f1de;
+  --accent: #a5d46e; --accent-ink: #13210f; --accent-soft: #24361f;
+  --brand: #8cc04a; --forest: #0c2419; --earth: #0a0705;
+  --sun: #f3d97c; --sun-ink: #243a25; --sun-hover: #f7e39b; --sun-soft: #3a3519; --sun-edge: #f3d97c;
+  --mark: #4d4518; --ok: #213a1c; --ok-ink: #b5e08a; --bad: #42261c; --bad-ink: #f3b39b;
+  --shadow: 0 9px 28px rgba(0,0,0,.35); --shadow-sm: 0 2px 10px rgba(0,0,0,.25); color-scheme: dark; }
+
 * { box-sizing: border-box; }
-body { margin: 0; padding: 24px 16px 60px; background: var(--bg); color: var(--ink); font: 17px/1.65 Rubik, Arial, sans-serif; }
-.wrap { max-width: 860px; margin: 0 auto; }
-h1 { font-size: 26px; margin: 0 0 6px; color: var(--accent); }
-h2 { font-size: 22px; color: var(--accent); margin: 40px 0 10px; padding-top: 8px; border-top: 2px solid var(--line); }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 var(--font); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
+h2 { font-weight: 900; } h3, h4 { font-weight: 800; }
+a { color: var(--accent); text-underline-offset: 3px; }
+b, strong { font-weight: 700; }
+.small { font-size: 14px; } .muted { color: var(--muted); }
+/* טקסט לקורא מסך בלבד */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* פס הלוגואים */
+.brandbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.brandbar .wrap { display: flex; align-items: center; gap: 14px; padding-top: 8px; padding-bottom: 8px; }
+.brandbar img { height: 48px; width: auto; display: block; border-radius: var(--radius-xs); }
+.brandbar .site { margin-inline-start: auto; font-weight: 800; color: var(--heading); font-size: 15px; text-decoration: none; }
+.brandbar .site span { font-weight: 500; color: var(--muted); }
+:root[data-theme="dark"] .brandbar img { background: #fffdfa; padding: 3px 6px; }
+
+/* הכותרת העליונה: תמונה אמיתית, כיסוי ירוק כהה, כותרת לבנה */
+.hero { position: relative; color: #fff; background-color: #163e2c;
+  background-image: linear-gradient(180deg, rgba(22,62,44,.66), rgba(22,62,44,.78) 45%, rgba(22,62,44,.9)), var(--hero-img, none);
+  background-size: cover; background-position: center 30%; padding: 34px 0 40px; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.hero .btn, .hero button { text-shadow: none; }
+.hero .back { margin: 0 0 6px; font-size: 15px; }
+.hero .back a { color: #e6efd6; text-decoration: none; font-weight: 500; }
+.hero .back a:hover { text-decoration: underline; }
+.hero .kicker { display: inline-block; margin: 0 0 8px; padding: 2px 12px; border-radius: var(--pill); background: rgba(22,62,44,.85); font-size: 15px; font-weight: 800; letter-spacing: .02em; color: var(--sun); }
+.hero h1 { color: #fff; font: 400 clamp(32px, 6vw, 50px)/1.15 var(--font-display); margin: 0 0 12px; }
+.hero .lead { margin: 0; max-width: 660px; font-size: 19px; color: #eef3e6; }
+.hero .lead b { color: #fff; }
+
+/* כפתורים */
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--sun); color: var(--sun-ink); font: 800 16px/1.3 var(--font);
+  text-decoration: none; border: 2px solid var(--sun-edge); border-radius: var(--pill); padding: 10px 22px; box-shadow: var(--shadow-sm); min-height: 44px; cursor: pointer; text-align: center; justify-content: center; }
+.btn:hover { background: var(--sun-hover); }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
+.btn.ghost:hover { background: rgba(255,255,255,.12); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hero :focus-visible, nav.toc :focus-visible, footer :focus-visible { outline-color: var(--sun); }
+
+/* סרגל הניווט — נצמד למעלה */
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--forest); border-bottom: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; white-space: nowrap; scrollbar-width: thin; }
+nav.toc a { color: #eef3e6; text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: var(--pill); }
+nav.toc a:hover, nav.toc a[aria-current] { background: rgba(255,255,255,.12); color: #fff; }
+
+/* כרטיסים */
+.panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px 22px; margin: 24px 0; }
+.card { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px 16px; }
+.card h4 { margin: 0 0 4px; font-size: 17px; }
+.card p { margin: 0; }
+.chip { display: inline-block; font-size: 14px; font-weight: 700; background: var(--accent-soft); color: var(--ink); border-radius: var(--pill); padding: 1px 10px; white-space: nowrap; }
+mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .brandbar img { height: 36px; } .brandbar .site span { display: none; }
+  nav.toc a { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero { padding: 24px 0 28px; } .hero .lead { font-size: 17px; }
+  .btn { width: 100%; justify-content: center; }
+  .panel { padding: 16px 16px 18px; border-radius: 16px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 12pt; }
+  nav.toc, .btns, .brandbar { display: none; }
+  .hero { background: none; color: #000; padding: 0 0 8pt; border-bottom: 2pt solid #163e2c; }
+  .hero h1, .hero .lead, .hero .lead b { color: #000; } .hero .kicker { color: #3f6f17; background: none; padding: 0; } .hero .back { display: none; }
+  .panel { box-shadow: none; border: 1pt solid #ccc; break-inside: avoid-page; }
+}
+
+main.wrap { padding-top: 8px; padding-bottom: 60px; }
+h2 { font-size: 24px; scroll-margin-top: calc(var(--nav-h, 50px) + 8px); margin: 40px 0 10px; padding-top: 8px; border-top: 2px solid var(--line); }
 h3.part { font-size: 18px; margin: 28px 0 8px; color: var(--muted); }
 h4 { font-size: 18px; margin: 6px 0 10px; }
-a { color: var(--accent); }
-.small { font-size: 14px; } .muted { color: var(--muted); }
-.lead { background: var(--soft); border-radius: 14px; padding: 12px 16px; }
-nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-nav.toc a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; text-decoration: none; font-size: 15px; }
+main .lead { background: var(--soft); border-radius: 14px; padding: 12px 16px; }
 .q { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
 .qn { margin: 0; font-size: 14px; color: var(--muted); }
-.tag { background: var(--tag); color: var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 13px; margin-inline-start: 6px; }
+.tag { background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 13px; margin-inline-start: 6px; }
 .show { margin: 8px 0 12px; }
 .show img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #fff; border-radius: 10px; }
 .quote { background: var(--soft); border-radius: 10px; padding: 8px 12px; margin: 6px 0; }
@@ -39,16 +121,16 @@ nav.toc a { background: var(--card); border: 1px solid var(--line); border-radiu
 .opts button:hover:not(:disabled) { border-color: var(--accent); }
 .opts button:disabled { cursor: default; }
 .opts .let { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); font-weight: 700; }
-.opts button.right { background: var(--ok); border-color: var(--okInk); }
-.opts button.wrong { background: var(--bad); border-color: var(--badInk); }
+.opts button.right { background: var(--ok); border-color: var(--ok-ink); }
+.opts button.wrong { background: var(--bad); border-color: var(--bad-ink); }
 .why { margin-top: 12px; padding: 12px 14px; background: var(--soft); border-radius: 12px; }
 .why .verdict { font-weight: 700; margin-top: 0; }
-.score { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; font-weight: 600; color: var(--accent); }
+.score { position: sticky; top: var(--nav-h, 50px); z-index: 2; background: var(--bg); padding: 8px 0; font-weight: 600; color: var(--accent); }
 .tw { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; }
 caption { text-align: start; font-weight: 700; padding: 4px 0; }
 caption.below { caption-side: bottom; }
-th { background: #4e8f67; color: #fff; font-weight: 600; }
+th { background: var(--accent); color: #fff; font-weight: 600; }
 th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: start; }
 td:not(:first-child) { text-align: center; }
 .show.small table { font-size: 12px; } .show.small td, .show.small th { padding: 2px 6px; }
@@ -63,9 +145,9 @@ td:not(:first-child) { text-align: center; }
 .shot { margin: 0; flex: 1 1 240px; max-width: 420px; }
 .shot img { display: block; max-width: 100%; max-height: 380px; height: auto; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .shot figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 4px; }
-.discuss { margin-top: 10px; background: var(--butter); border-radius: 10px; padding: 8px 12px; }
+.discuss { margin-top: 10px; background: var(--sun-soft); border-radius: 10px; padding: 8px 12px; }
 .steps { padding-inline-start: 22px; } .steps li { margin: 8px 0; } .steps li span { display: block; font-size: 15px; }
-.note { background: var(--butter); border-radius: 12px; padding: 8px 14px; }
+.note { background: var(--sun-soft); border-radius: 12px; padding: 8px 14px; }
 .check { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 16px; margin: 10px 0; }
 .check label { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
 .check input { margin-top: 6px; width: 18px; height: 18px; flex: none; }
@@ -74,16 +156,25 @@ td:not(:first-child) { text-align: center; }
 .fx p { margin: 4px 0; }
 .fxrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .fxrow code { flex: 1 1 260px; direction: ltr; text-align: left; background: var(--soft); border-radius: 8px; padding: 6px 10px; font: 15px/1.4 Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
-.copy { font: inherit; font-size: 15px; color: var(--ink); background: var(--butter); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.copy { font: inherit; font-size: 15px; color: var(--ink); background: var(--sun-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+@media (max-width: 640px) { .copy { min-height: 44px; } }
 @media print { .score, nav.toc { display: none; } details { display: block; } body { background: #fff; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <p class="small"><a href="../index.html">← למדריך לעבודת הגמר</a></p>
+<div class="brandbar"><div class="wrap">
+  <img src="../files/logos/hamama-ein-shemer.png" alt="החממה האקולוגית עין שמר">
+  <img src="../files/logos/farm-ein-shemer.png" alt="החווה החקלאית עין שמר">
+  <a class="site" href="../index.html" data-keep-subject>עבודת גמר <span>· מדריך לתלמידים</span></a>
+</div></div>
+<header class="hero" style="--hero-img: url('img/hero.jpg')"><div class="wrap">
+  <p class="back"><a href="../index.html">← למדריך לעבודת הגמר</a></p><p class="kicker">נבחרת האקלים · שיעור</p>
   <h1>פרק התוצאות: חידון, טבלה וגרף</h1>
   <p class="lead">היה בשיעור? זו חזרה. לא היה? הכול כאן, לפי הסדר של השיעור: החידון, טבלת ציר והנוסחה, ואז גרף ומשפטי תוצאה. ובסוף בודקים עם הצ'קליסט.</p>
-  <nav class="toc"><a href="#quiz">1. החידון</a><a href="#table">2. טבלה</a><a href="#graph">3. גרף</a><a href="#checks">4. צ'קליסטים</a><a href="#finale">5. חידה לסיום</a><a href="#files">6. קבצים</a></nav>
+  
+</div></header>
+<nav class="toc" aria-label="תוכן העמוד"><div class="wrap"><a href="#quiz">1. החידון</a><a href="#table">2. טבלה</a><a href="#graph">3. גרף</a><a href="#checks">4. צ'קליסטים</a><a href="#finale">5. חידה לסיום</a><a href="#files">6. קבצים</a></div></nav>
+<main class="wrap">
 
   <h2 id="quiz">1. חידון: מה לא בסדר כאן?</h2>
   <p>בוחרים תשובה, ומיד רואים אם צדקתם, <b>ולמה</b>.</p>
@@ -256,9 +347,12 @@ td:not(:first-child) { text-align: center; }
     <li><b>נתוני תרגול</b>, למי שעוד אין לו נתונים: <a href="results/practice-time.xlsx" download>לאורך זמן (נביטה וגובה)</a> · <a href="results/practice-conc.xlsx" download>ריכוזים (מלח ואורך שורש)</a>.</li>
     <li>קובץ Excel בגוגל שיטס: בדרייב, חדש ← העלאת קובץ, ואז לחיצה כפולה ← "פתיחה באמצעות Google Sheets".</li>
   </ul>
-</div>
+</main>
 <script>
 (() => {
+  // גובה סרגל הניווט, בשביל שורת הניקוד הנצמדת ובשביל הקפיצה לכותרות
+  const setNavH = () => document.documentElement.style.setProperty('--nav-h', document.querySelector('nav.toc').offsetHeight + 'px');
+  setNavH(); addEventListener('resize', setNavH);
   let done = 0, right = 0;
   const L = ["א","ב","ג","ד"];
   document.querySelectorAll('.q').forEach(q => {
