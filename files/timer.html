@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שעון · נבחרת האקלים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* gemer-theme: השפה העיצובית מ-_build/theme.mjs. check-theme.mjs מחפש את השורה הזו */
+:root { 
+  --bg: #f9f8f2; --surface: #fffdfa; --surface-2: #f2f3e9; --line: #e2e1d3;
+  --ink: #163c2d; --muted: #566a5e; --heading: #163e2c;
+  --accent: #3f6f17; --accent-ink: #ffffff; --accent-soft: #e6efd6;
+  --brand: #6ca02a; --forest: #163e2c; --earth: #1c130d;
+  --sun: #f3d97c; --sun-ink: #243a25; --sun-hover: #ecc95a; --sun-soft: #faf0c8; --sun-edge: #a3841a;
+  --mark: #fff1a8; --ok: #e1f0d3; --ok-ink: #2f5d12; --bad: #fbe4da; --bad-ink: #9a3b1f;
+  --shadow: 0 9px 28px rgba(27,75,57,.125); --shadow-sm: 0 2px 10px rgba(27,75,57,.08);
+  --card: var(--surface); --soft: var(--surface-2);
+  --radius: 20px; --radius-sm: 14px; --radius-xs: 8px; --pill: 999px;
+  --font: Heebo, Arial, sans-serif; --font-display: 'Suez One', Heebo, serif;
+  color-scheme: light; }
+/* מצב כהה כבוי (דצמבר 2026): לא נראה טוב. הדפים תמיד בהירים, גם כשהמחשב מוגדר כהה.
+   הצבעים הכהים נשארים כאן, ונכנסים לפעולה רק עם data-theme="dark" (שאף דף לא מגדיר). */
+:root[data-theme="dark"] { 
+  --bg: #101a14; --surface: #18251d; --surface-2: #1f2e25; --line: #2e3e33;
+  --ink: #edf0e4; --muted: #a8b6a8; --heading: #f4f1de;
+  --accent: #a5d46e; --accent-ink: #13210f; --accent-soft: #24361f;
+  --brand: #8cc04a; --forest: #0c2419; --earth: #0a0705;
+  --sun: #f3d97c; --sun-ink: #243a25; --sun-hover: #f7e39b; --sun-soft: #3a3519; --sun-edge: #f3d97c;
+  --mark: #4d4518; --ok: #213a1c; --ok-ink: #b5e08a; --bad: #42261c; --bad-ink: #f3b39b;
+  --shadow: 0 9px 28px rgba(0,0,0,.35); --shadow-sm: 0 2px 10px rgba(0,0,0,.25); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 var(--font); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
+h2 { font-weight: 900; } h3, h4 { font-weight: 800; }
+a { color: var(--accent); text-underline-offset: 3px; }
+b, strong { font-weight: 700; }
+.small { font-size: 14px; } .muted { color: var(--muted); }
+/* טקסט לקורא מסך בלבד */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* פס הלוגואים */
+.brandbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.brandbar .wrap { display: flex; align-items: center; gap: 14px; padding-top: 8px; padding-bottom: 8px; }
+.brandbar img { height: 48px; width: auto; display: block; border-radius: var(--radius-xs); }
+.brandbar .site { margin-inline-start: auto; font-weight: 800; color: var(--heading); font-size: 15px; text-decoration: none; }
+.brandbar .site span { font-weight: 500; color: var(--muted); }
+:root[data-theme="dark"] .brandbar img { background: #fffdfa; padding: 3px 6px; }
+
+/* הכותרת העליונה: תמונה אמיתית, כיסוי ירוק כהה, כותרת לבנה */
+.hero { position: relative; color: #fff; background-color: #163e2c;
+  background-image: linear-gradient(180deg, rgba(22,62,44,.66), rgba(22,62,44,.78) 45%, rgba(22,62,44,.9)), var(--hero-img, none);
+  background-size: cover; background-position: center 30%; padding: 34px 0 40px; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.hero .btn, .hero button { text-shadow: none; }
+.hero .back { margin: 0 0 6px; font-size: 15px; }
+.hero .back a { color: #e6efd6; text-decoration: none; font-weight: 500; }
+.hero .back a:hover { text-decoration: underline; }
+.hero .kicker { display: inline-block; margin: 0 0 8px; padding: 2px 12px; border-radius: var(--pill); background: rgba(22,62,44,.85); font-size: 15px; font-weight: 800; letter-spacing: .02em; color: var(--sun); }
+.hero h1 { color: #fff; font: 400 clamp(32px, 6vw, 50px)/1.15 var(--font-display); margin: 0 0 12px; }
+.hero .lead { margin: 0; max-width: 660px; font-size: 19px; color: #eef3e6; }
+.hero .lead b { color: #fff; }
+
+/* כפתורים */
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--sun); color: var(--sun-ink); font: 800 16px/1.3 var(--font);
+  text-decoration: none; border: 2px solid var(--sun-edge); border-radius: var(--pill); padding: 10px 22px; box-shadow: var(--shadow-sm); min-height: 44px; cursor: pointer; text-align: center; justify-content: center; }
+.btn:hover { background: var(--sun-hover); }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
+.btn.ghost:hover { background: rgba(255,255,255,.12); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hero :focus-visible, nav.toc :focus-visible, footer :focus-visible { outline-color: var(--sun); }
+
+/* סרגל הניווט — נצמד למעלה */
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--forest); border-bottom: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; white-space: nowrap; scrollbar-width: thin; }
+nav.toc a { color: #eef3e6; text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: var(--pill); }
+nav.toc a:hover, nav.toc a[aria-current] { background: rgba(255,255,255,.12); color: #fff; }
+
+/* כרטיסים */
+.panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px 22px; margin: 24px 0; }
+.card { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px 16px; }
+.card h4 { margin: 0 0 4px; font-size: 17px; }
+.card p { margin: 0; }
+.chip { display: inline-block; font-size: 14px; font-weight: 700; background: var(--accent-soft); color: var(--ink); border-radius: var(--pill); padding: 1px 10px; white-space: nowrap; }
+mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .brandbar img { height: 36px; } .brandbar .site span { display: none; }
+  nav.toc a { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero { padding: 24px 0 28px; } .hero .lead { font-size: 17px; }
+  .btn { width: 100%; justify-content: center; }
+  .panel { padding: 16px 16px 18px; border-radius: 16px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 12pt; }
+  nav.toc, .btns, .brandbar { display: none; }
+  .hero { background: none; color: #000; padding: 0 0 8pt; border-bottom: 2pt solid #163e2c; }
+  .hero h1, .hero .lead, .hero .lead b { color: #000; } .hero .kicker { color: #3f6f17; background: none; padding: 0; } .hero .back { display: none; }
+  .panel { box-shadow: none; border: 1pt solid #ccc; break-inside: avoid-page; }
+}
+
+main.wrap { padding-bottom: 60px; }
+.tabs { display: flex; gap: 8px; margin: 18px 0 10px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-weight: 700; padding: 8px 18px; min-height: 44px; border-radius: var(--pill); border: 2px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.clock { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 18px; text-align: center; transition: background .3s; }
+.clock .step { font-size: clamp(20px, 3.2vw, 34px); font-weight: 800; color: var(--heading); min-height: 1.3em; }
+.clock .digits { font: 900 clamp(84px, 21vw, 260px)/1 var(--font); font-variant-numeric: tabular-nums; direction: ltr; letter-spacing: -2px; margin: 6px 0; }
+.clock.warn { background: #fff3c4; } .clock.over { background: #ffd9d4; } .clock.over .digits { color: #b3261e; }
+.clock.good { background: #dff1d8; } .clock.flash { animation: flash .5s 6 alternate; }
+@keyframes flash { to { background: #ff9d92; } }
+@media (prefers-reduced-motion: reduce) { .clock.flash { animation: none; } }
+.bar { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; margin: 6px 0 4px; }
+.bar i { position: absolute; inset: 0 0 0 auto; width: 0; background: var(--accent); }
+.marks { position: relative; height: 22px; font-size: 13px; color: var(--muted); }
+.marks span { position: absolute; transform: translateX(50%); white-space: nowrap; }
+.ctl { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.ctl button { font: inherit; font-weight: 700; min-height: 48px; min-width: 48px; padding: 6px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.ctl button.main { background: var(--accent); color: #fff; border-color: var(--accent); min-width: 130px; }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.presets button { font: inherit; padding: 4px 14px; min-height: 44px; border-radius: var(--pill); border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.plan { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: s; }
+.plan li button { display: flex; width: 100%; gap: 10px; align-items: center; font: inherit; text-align: right; padding: 8px 12px; min-height: 44px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+.plan li button::before { counter-increment: s; content: counter(s); font-weight: 800; color: var(--muted); min-width: 1.6em; }
+.plan li button span { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plan li.done button { color: var(--muted); text-decoration: line-through; }
+.plan li.cur button { background: var(--surface-2); font-weight: 800; border-radius: var(--radius-xs); }
+.keys { margin-top: 14px; }
+kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; background: var(--surface); font: 13px/1.6 monospace; }
+:fullscreen .brandbar, :fullscreen .hero, :fullscreen footer, :fullscreen .keys, :fullscreen .tabs { display: none; }
+:fullscreen main.wrap { max-width: none; padding-top: 2vh; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="wrap">
+  <img src="../files/logos/hamama-ein-shemer.png" alt="החממה האקולוגית עין שמר">
+  <img src="../files/logos/farm-ein-shemer.png" alt="החווה החקלאית עין שמר">
+  <a class="site" href="../index.html" data-keep-subject>עבודת גמר <span>· מדריך לתלמידים</span></a>
+</div></div>
+<header class="hero"><div class="wrap">
+  <p class="back"><a href="presentation.html" id="backLink">← חזרה לדף המצגת</a></p><p class="kicker">נבחרת האקלים</p>
+  <h1>שעון</h1>
+  <p class="lead">לסבבים בשיעור, ולחזרה על המצגת: 7 עד 10 דקות ברצף.</p>
+  
+</div></header>
+<main class="wrap">
+  <div class="tabs" role="group" aria-label="מצב השעון">
+    <button type="button" data-mode="down" aria-pressed="true">⏳ סבבים</button>
+    <button type="button" data-mode="up" aria-pressed="false">🎤 חזרה על המצגת (7–10 דקות)</button>
+  </div>
+
+  <div class="clock" id="clock">
+    <div class="step" id="step"></div>
+    <div class="digits" id="digits" role="timer" aria-label="הזמן">00:00</div>
+    <div id="upGuide" hidden>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="marks" id="marks"></div>
+    </div>
+    <div class="ctl">
+      <button type="button" class="main" id="go">▶ התחלה</button>
+      <button type="button" id="next" hidden>הבא ⬅</button>
+      <button type="button" id="reset">↺ איפוס</button>
+      <button type="button" id="minus" aria-label="פחות דקה">−1</button>
+      <button type="button" id="plus" aria-label="עוד דקה">+1</button>
+      <button type="button" id="fs">⛶ מסך מלא</button>
+      <button type="button" id="snd" aria-pressed="true">🔔 צליל</button>
+    </div>
+    <div class="presets" id="presets"><button type="button" data-min="1">1 דק׳</button><button type="button" data-min="3">3 דק׳</button><button type="button" data-min="5">5 דק׳</button><button type="button" data-min="9">9 דק׳</button><button type="button" data-min="12">12 דק׳</button><button type="button" data-min="15">15 דק׳</button></div>
+    <p class="sr-only" aria-live="assertive" id="say"></p>
+  </div>
+
+  <section id="planBox" hidden>
+    <h2 id="planTitle"></h2>
+    <p class="small muted" id="planSum"></p>
+    <ol class="plan" id="plan"></ol>
+  </section>
+
+  <p class="small muted keys">מקלדת: <kbd>רווח</kbd> התחלה ועצירה · <kbd>N</kbd> הצעד הבא · <kbd>R</kbd> איפוס · <kbd>F</kbd> מסך מלא · <kbd>+</kbd> <kbd>-</kbd> דקה</p>
+</main>
+<footer><div class="wrap">נבחרת האקלים, החממה האקולוגית עין שמר</div></footer>
+<script>
+const PLANS = {"presentation":{"title":"שיעור המצגת","steps":[["פתיחה: מבחן 5 השניות",3],["מקצצים את השקף העמוס",5],["סופרים ומציגים, 20 שניות לכל אחד",3],["המחוון בדקה",1],["מה חייבים לדעת, ופותחים עותק",8],["סבב 1: הסבר",3],["סבב 1: בונים 4 שקפים",12],["סבב 1: \"בוחן\"",3],["סבב 2: הסבר",3],["סבב 2: בונים 3 שקפים",12],["סבב 2: \"בוחן\"",3],["סבב 3: הסבר",3],["סבב 3: מסיימים את השלד",9],["סבב 3: שקף אחד בקול, ושאלה",4],["סיכום: בדיקה עצמית לפי המחוון",5],["משתפים את העותק עם המנחה",5],["מה עושים עד 24.1",4]]}};
+const SPLIT = [{"t":"פתיחה ושאלה","m":2},{"t":"התוכן","m":6},{"t":"סיכום","m":2}];
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const plan = PLANS[q.get('plan')];
+let mode = q.get('mode') === 'up' ? 'up' : 'down';
+let total = 3 * 60000, acc = 0, t0 = 0, run = false, cur = -1, rang = {}, sound = true, lock = null;
+
+// צליל: שלושה צפצופים קצרים, בלי קובץ
+let ac;
+const beep = (n = 3) => { if (!sound) return; try { ac = ac || new AudioContext();
+  for (let i = 0; i < n; i++) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
+    const s = ac.currentTime + i * 0.35; g.gain.setValueAtTime(0.25, s); g.gain.exponentialRampToValueAtTime(0.001, s + 0.25); o.start(s); o.stop(s + 0.3); } } catch (e) {} };
+const say = t => { $('say').textContent = t; };
+const fmt = ms => { const s = Math.floor(Math.abs(ms) / 1000); return (ms < 0 ? '+' : '') + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const elapsed = () => acc + (run ? Date.now() - t0 : 0);
+
+function draw() {
+  const e = elapsed(), c = $('clock');
+  c.classList.remove('warn', 'over', 'good');
+  if (mode === 'down') {
+    const left = total - e;
+    $('digits').textContent = left >= 0 ? fmt(Math.ceil(left / 1000) * 1000) : fmt(left);
+    if (left <= 0) { c.classList.add('over'); if (!rang.end && run) { rang.end = 1; beep(3); c.classList.add('flash'); say('הזמן נגמר'); } }
+    else if (left <= 60000) c.classList.add('warn');
+  } else {
+    const m = e / 60000;
+    $('digits').textContent = fmt(Math.floor(e / 1000) * 1000);
+    $('fill').style.width = Math.min(100, m / 10 * 100) + '%';
+    if (m >= 10) { c.classList.add('over'); if (!rang.ten) { rang.ten = 1; beep(3); c.classList.add('flash'); say('10 דקות. בבחינה זה הסוף'); } }
+    else if (m >= 7) { c.classList.add('good'); if (!rang.seven) { rang.seven = 1; beep(1); say('7 דקות. אפשר לסיים'); } }
+    // באיזה חלק אנחנו לפי החלוקה המומלצת
+    let s = 0, part = SPLIT[SPLIT.length - 1].t;
+    for (const p of SPLIT) { s += p.m; if (m < s) { part = p.t; break; } }
+    $('step').textContent = m >= 10 ? 'חריגה מ-10 דקות' : m >= 7 ? 'אפשר לסיים (7–10 דקות)' : part;
+  }
+}
+setInterval(() => run && draw(), 200);
+
+async function wake(on) { try { if (on && 'wakeLock' in navigator) lock = await navigator.wakeLock.request('screen'); else if (lock) { lock.release(); lock = null; } } catch (e) {} }
+function start() { if (run) return; t0 = Date.now(); run = true; $('go').textContent = '⏸ עצירה'; wake(true); draw(); }
+function stop() { if (!run) return; acc += Date.now() - t0; run = false; $('go').textContent = '▶ המשך'; wake(false); draw(); }
+function reset() { stop(); acc = 0; rang = {}; $('clock').classList.remove('flash'); $('go').textContent = '▶ התחלה'; draw(); }
+function setMin(m, label) { total = Math.max(1, m) * 60000; reset(); if (label !== undefined) $('step').textContent = label; }
+function load(i) {
+  if (!plan || i < 0 || i >= plan.steps.length) return;
+  cur = i; const [t, m] = plan.steps[i];
+  setMin(m, t);
+  document.querySelectorAll('#plan li').forEach((li, j) => { li.classList.toggle('done', j < i); li.classList.toggle('cur', j === i); li.querySelector('button').setAttribute('aria-current', j === i ? 'step' : 'false'); });
+  $('next').disabled = i === plan.steps.length - 1;
+}
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+  const up = m === 'up';
+  $('upGuide').hidden = !up; $('presets').hidden = up; $('minus').hidden = up; $('plus').hidden = up;
+  $('planBox').hidden = up || !plan; $('next').hidden = up || !plan;
+  reset();
+  if (up) draw(); else if (plan) load(cur < 0 ? 0 : cur); else $('step').textContent = '';
+}
+
+// סימני הזמן בחזרה: סוף כל חלק, ו-7 ו-10 דקות
+// הסימן מראה את הדקה, והשם המלא ב-title
+{ let s = 0; const marks = SPLIT.slice(0, -1).map(p => (s += p.m, [s, 'סוף ' + p.t])).concat([[7, 'אפשר לסיים'], [10, 'הסוף']]);
+  $('marks').innerHTML = marks.map(([m, t]) => '<span style="right:' + (m * 10) + '%" title="' + t + '">' + m + '׳</span>').join(''); }
+
+if (plan) {
+  $('planTitle').textContent = plan.title;
+  const sum = plan.steps.reduce((a, s) => a + s[1], 0);
+  $('planSum').textContent = 'סך הכול ' + sum + ' דקות. לוחצים על צעד כדי לעבור אליו.';
+  $('plan').innerHTML = plan.steps.map(([t, m], i) => '<li><button type="button" data-i="' + i + '">' + t.replace(/</g, '&lt;') + '<span>' + m + ' דק׳</span></button></li>').join('');
+  $('plan').addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(+b.dataset.i); });
+}
+
+$('go').onclick = () => run ? stop() : start();
+$('reset').onclick = reset;
+$('next').onclick = () => load(cur + 1);
+$('minus').onclick = () => { total = Math.max(60000, total - 60000); rang = {}; draw(); };
+$('plus').onclick = () => { total += 60000; rang = {}; $('clock').classList.remove('flash'); draw(); };
+$('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+$('snd').onclick = () => { sound = !sound; $('snd').setAttribute('aria-pressed', sound); $('snd').textContent = sound ? '🔔 צליל' : '🔕 בלי צליל'; };
+$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMin(+b.dataset.min, b.textContent); });
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.addEventListener('keydown', e => {
+  if (e.target.closest?.('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); run ? stop() : start(); }
+  else if (k === 'n' || k === 'מ') { if (mode === 'down') load(cur + 1); }
+  else if (k === 'r' || k === 'ר') reset();
+  else if (k === 'f' || k === 'כ') $('fs').click();
+  else if ((k === '+' || k === '=') && mode === 'down') $('plus').click();
+  else if (k === '-' && mode === 'down') $('minus').click();
+});
+document.addEventListener('visibilitychange', () => { if (run && document.visibilityState === 'visible') wake(true); });
+// הגיעו מדף אחר באתר: "חזרה" מוביל אליו
+try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname !== location.pathname) { const a = $('backLink'); a.href = r.href; a.textContent = '← חזרה'; } } catch (e) {}
+setMode(mode);
+</script>
+</body>
+</html>
